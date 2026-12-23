@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9ed">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>和好局 · 两个人的调停室</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="./birds.svg">
+</head>
+<body>
+<header><nav>
+  <a href="#talk" class="brand"><svg viewBox="0 0 44 38" width="42" aria-hidden="true"><path fill="#eb704e" d="M17 2C-1 2-4 22 9 27l-1 7 10-5C39 28 36 2 17 2"/><path fill="#327568" d="M29 9C12 9 10 32 29 32l8 5-1-7C50 21 42 9 29 9"/><path d="M22 20q5 7 10 0" stroke="#fff" stroke-width="2.8" stroke-linecap="round" fill="none"/></svg>和好局</a>
+  <div class="links"><a href="#talk" id="toTalk">调停室</a><a href="#jury" id="toJury">街坊评理</a></div>
+  <a class="source" href="https://github.com/jinxiu0705g/HeHao" target="_blank" rel="noopener">GitHub ↗</a>
+</nav></header>
+<main>
+  <div class="hero"><div><p class="kicker" id="kicker">两个人的事，一起捋一捋</p><h1 id="heroTitle">气话放一放，<em>有话好好说。</em></h1><p id="intro">看看谁该先补救，哪句话伤了人，再给彼此留个台阶。</p></div>
+  <img src="./birds.svg" alt="两只小鸟隔着一颗心，坐在同一根树枝上" width="310" height="150"></div>
+  <div id="talk">
+    <div class="columns">
+      <section class="card input">
+        <div class="line"><h2>说说怎么了</h2><button id="clear" class="quiet">清空</button></div>
+        <div class="choices" id="relations" role="group" aria-label="关系"></div>
+        <div class="line"><label for="raw">两个人的对话</label><button id="example" class="quiet">载入示例</button></div>
+        <textarea id="raw" maxlength="80000" autocomplete="off" spellcheck="false" placeholder="小林：今晚说好一起吃饭的。&#10;阿远：我迟到了，忘了提前告诉你。"></textarea>
+        <div class="line tools"><button id="import">导入微信聊天</button><input id="file" hidden type="file" accept=".txt,.csv,.json"><small id="readout"></small></div>
+        <details><summary>支持哪些聊天格式？</summary>
+          <p>粘贴两个人的聊天，每行「昵称：内容」，也可以导入自己保存的 UTF-8 TXT、CSV 或 JSON 文件。每次最多 500 条、8 万字符，限 512 KB。仅处理文本，不读取微信账号或加密备份。</p>
+          <pre>小林 2026-03-12 20:45
+等了好久，有些着急。
+阿远 2026-03-12 20:46
+我迟到了，对不起。</pre>
+          <p>CSV 表头用 sender,text，JSON 用消息数组，每条含 sender 和 text。导入会替换编辑框内的内容，请核对人名和分行。请先取得对方同意，删去隐私信息。</p>
+        </details>
+        <p id="error" role="alert" hidden></p>
+        <button id="submit" class="primary">请和事佬评一评 <span>→</span></button>
+        <div class="line modes"><small>本地规则 · 不上传对话</small><button class="quiet" id="ai">接入模型 ↗</button></div>
+      </section>
+      <section id="report" class="card result" aria-live="polite" tabindex="-1">
+        <div class="line"><h2>调停小笺</h2><span class="label" id="mode">示例分析</span></div>
+        <div id="empty" hidden><h3>先听两边说完</h3><p>写好对话，点「请和事佬评一评」。只有一面之词时，不急着给谁下结论。</p></div>
+        <div id="safe" hidden><h3>先确认人身安全</h3><p>这段对话可能涉及威胁、伤害或强迫。先暂停评责和劝和，不必当面对质或强行联系对方。如果有眼前的危险，请优先前往安全地点，联系当地紧急服务或可信任的人。</p></div>
+        <div id="analysis" hidden>
+          <h3 id="verdict"></h3>
+          <dl><dt>事情上</dt><dd id="action"></dd><dt>说话上</dt><dd id="language"></dd><dt>人情上</dt><dd id="lens"></dd><dt>下一步</dt><dd id="fix"></dd></dl>
+          <details id="proof"><summary>判断来自哪几句话？</summary><div id="evidence"></div></details>
+          <div class="reply">
+            <div class="line"><b>换个说法</b><button class="quiet" id="copy">复制这句</button></div>
+            <div id="speakers" role="group" aria-label="选择说话的人"></div>
+            <p id="draft"></p>
+          </div>
+        </div>
+        <small class="caveat">仅依据这段文字给出沟通建议，可能误读反话、转述和前因后果。</small>
+      </section>
+    </div>
+  </div>
+  <section id="jury" hidden>
+    <p class="note">社区体验版 · 只有虚构案例。你的选择仅在本页保留，不会上传或影响他人。</p>
+    <div id="cases"></div>
+  </section>
+  <footer><span>和好局 · 开源沟通练习</span><a href="https://github.com/jinxiu0705g/HeHao#privacy" target="_blank" rel="noopener">隐私与使用说明 ↗</a></footer>
+</main>
+<dialog id="model">
+  <div class="line"><h2>请模型再看看</h2><button id="close" class="quiet">关闭</button></div>
+  <div id="setup"><p>公开版不收集 API 密钥。请在电脑上使用本地版，配置兼容 Chat Completions 的模型接口。密钥只放在本机服务端。</p><a href="https://github.com/jinxiu0705g/HeHao#model" target="_blank" rel="noopener">查看接入教程 ↗</a></div>
+  <div id="preview" hidden>
+    <p id="destination"></p><p id="mapping"></p>
+    <label for="review">即将发送的内容 · 可继续删改</label>
+    <textarea id="review" maxlength="12000" spellcheck="false" autocomplete="off"></textarea>
+    <p>已替换发言人标签和部分号码、邮箱、链接。仍可能有姓名、住址等隐私，请逐行检查。第三方可能保留内容或收费。</p>
+    <label class="consent"><input type="checkbox" id="consent">我已获双方同意并检查内容，允许本次发送。</label>
+    <button id="send" class="primary" disabled>确认发送给模型</button>
+    <p id="modelError" role="alert"></p>
+  </div>
+</dialog>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "hehao",
+  "type": "module",
+  "private": true,
+  "license": "Apache-2.0",
+  "scripts": { "start": "node server.js", "test": "node --test" },
+  "engines": { "node": ">=22" }
+}
