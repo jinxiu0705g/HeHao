@@ -1,10 +1,12 @@
 # 和好局 · HeHao
 
-<img src="docs/birds.svg" alt="坐在同一根树枝上的两只小鸟" width="245">
+[![Tests](https://github.com/jinxiu0705g/HeHao/actions/workflows/tests.yml/badge.svg)](https://github.com/jinxiu0705g/HeHao/actions/workflows/tests.yml)
 
 **[打开调停室](https://jinxiu0705g.github.io/HeHao/) · [街坊评理](https://jinxiu0705g.github.io/HeHao/#jury) · [接入模型](#model) · [隐私说明](#privacy)**
 
 一个给情侣、朋友和家人的中文沟通练习 Web App。分开看事情本身、说话方式和人情分寸，给双方各写一句能说出口的话。
+
+[![迟到四十分钟后，如何分别回应行为和表达。虚构示例。](examples/walkthrough.gif)](https://jinxiu0705g.github.io/HeHao/)
 
 > 小满等了四十分钟，阿川临时加班，迟到了也没发消息。小满说「你每次都这样，根本不在乎我」。
 
@@ -13,7 +15,7 @@
 ## 试一试
 
 - **情侣、朋友、家人**各有虚构示例。切换关系，或者清空后输入两个人的对话。编辑自己的对话时，切换关系不会覆盖输入。
-- **微信文本导入**支持粘贴、[TXT](examples/wechat.txt)、[CSV](examples/messages.csv) 和 [JSON](examples/messages.json)。请自行提供有权使用的双人纯文本。不能直接连接微信、读取加密备份、识别语音或截图。
+- **微信文本导入**支持粘贴、[TXT](examples/wechat.txt)、[CSV](examples/messages.csv) 和 [JSON](examples/messages.json)。请自行提供有权使用的双人纯文本。
 - **街坊评理**内置三则虚构故事。投票后阅读另一种考虑，选择只在当前页面生效。无真实用户发帖、评论、票数聚合或排行。
 - **本地分析**由可审查的中文规则驱动，优先寻找当事人自己承认的行为。没法核实的事会给出追问。规则对否定、反话、上下文、转述都可能判断错，不能代替事实核查或专业调解。
 
@@ -28,7 +30,8 @@
 
 每次最多 500 条、8 万字符、512 KB，使用 UTF-8。模型预览最多 12000 字符。为保护隐私，样例均为虚构。
 
-## Model
+<a id="model"></a>
+## 本地模型接入
 
 公开 GitHub Pages 版只在浏览器内跑规则。使用 Node.js 22+ 在本机运行可接入 Chat Completions 兼容接口。运行时没有第三方依赖。
 
@@ -51,7 +54,10 @@ HEHAO_API_KEY=
 
 选择「用模型再看看」，检查接收服务、关系和匿名化预览。手动删改残留隐私，经双方同意再发送。模型回复会在调停小笺内标注。若模型不可用，仍可运行本地规则。测试使用模拟接口。
 
-## Privacy
+<a id="privacy"></a>
+## 隐私与使用边界
+
+- 仅支持主动提供的文本，无法直接连接微信、读取加密备份、识别语音或截图。
 
 - 页面不把对话写进本地存储或上传到社区。网页托管方仍会处理普通页面访问。公共设备用完请清空并关闭页面，复制的内容可能留在剪贴板里。
 - 本地版仅监听回环地址。模型模式发送经确认的文本和关系类型。浏览器会替换说话人标签和部分姓名、号码、邮箱与链接，不能保证完全匿名。模型提供方可能保留数据并按量收费。
