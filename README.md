@@ -62,4 +62,10 @@ HEHAO_API_KEY=
 
 [导入与信息替换](docs/import.js) · [本地调停逻辑](docs/mediate.js) · [前端交互](docs/app.js) · [可选模型服务](server.js) · [测试](test)
 
-Copyright 2026 Gao Jinxiu · [Apache-2.0](LICENSE)
+## 许可与源码
+
+Copyright 2026 Gao Jinxiu · [GNU Affero General Public License v3.0 only](LICENSE)（AGPL-3.0-only）
+
+本版本适用 AGPL 第 3 版。允许商业使用。如果你修改后通过网络向用户提供交互服务，请遵守[第 13 条](https://spdx.org/licenses/AGPL-3.0-only.html)，在显著位置向这些用户免费提供该修改版的对应源码。部署自己的版本时，请把页面底部的源码链接指向实际部署的版本。
+
+本次变更不撤销[首次发布版本](https://github.com/jinxiu0705g/HeHao/blob/119463a5f0ff8e849acca7aa443b8cf0fdf26e48/LICENSE)已经授予的 Apache-2.0 许可。

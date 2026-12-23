@@ -78,7 +78,7 @@ article p{margin:12px 0 18px}
 article button{margin:5px 6px 0 0;font-size:14px;padding:6px 10px}
 article b{display:block;margin-bottom:4px}
 .note{margin:0 0 20px;color:var(--muted)}
-footer{padding:24px 0 40px}
+footer{padding:24px 0 40px;flex-wrap:wrap}
 dialog{max-height:90dvh;width:min(540px,93vw);color:inherit}
 dialog::backdrop{background:#39251965}
 dialog textarea{min-height:145px;max-height:250px}
